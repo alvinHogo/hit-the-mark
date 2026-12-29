@@ -15,40 +15,54 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <style>
 *{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f6f7f9;color:#20242b;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:18px 16px 112px}main{max-width:680px;margin:auto}header{display:flex;align-items:center;gap:12px;margin:4px 2px 18px}header img{width:52px;height:52px;border-radius:14px}h1{font-size:25px;margin:0}.sub{color:#7a818d;font-size:13px;margin-top:3px}.card{background:#fff;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 28px rgba(31,38,52,.07)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:#7a818d;font-size:13px}.orange{color:#f06423;font-weight:700}select,button{font:inherit}select{border:0;background:#f0f2f5;border-radius:12px;padding:10px 12px;font-weight:700}.balls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.ball{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;background:radial-gradient(circle at 30% 25%,#ff8a76,#e5392d 65%)}.ball.blue{background:radial-gradient(circle at 30% 25%,#6db7ff,#1769d6 65%)}.ball.gold{background:radial-gradient(circle at 30% 25%,#ffe083,#f2a900 68%);color:#5b3b00}.pick{background:#f7f8fa;border-radius:18px;padding:15px;margin:12px 0}.pick .balls{margin:10px 0}.strategy{font-weight:800}.btn{border:0;border-radius:999px;padding:11px 17px;background:#f06423;color:#fff;font-weight:800;cursor:pointer}.btn.secondary{background:#eef0f3;color:#20242b}.btn.small{padding:8px 13px;font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.stepper{display:flex;align-items:center;gap:10px}.stepper button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}.total{font-size:18px;font-weight:900}.details{background:#f7f8fa;border-radius:16px;padding:13px 15px;margin-top:14px}.details summary{font-weight:800;cursor:pointer}.details p{line-height:1.65;color:#555d69}.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(620px,calc(100% - 28px));display:flex;gap:4px;padding:7px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);box-shadow:0 12px 36px rgba(31,38,52,.18);border:1px solid rgba(255,255,255,.8);z-index:5}.nav button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px 4px;color:#555d69;font-weight:800}.nav button.active{background:rgba(240,100,35,.13);color:#f06423}.page{display:none}.page.active{display:block}.prize{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eef0f3}.prize:last-child{border:0}.countdown{background:#fff4ed;color:#c64d12;border-radius:16px;padding:13px 15px;line-height:1.55;margin:14px 0}.saved{border-bottom:1px solid #eef0f3;padding:14px 0}.saved:last-child{border:0}.check{width:20px;height:20px;accent-color:#f06423}.empty{text-align:center;color:#7a818d;padding:34px 10px}.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#20242b;color:#fff;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translateX(-50%)}.error{background:#fff1f0;color:#a52a20;border-radius:16px;padding:13px 15px;line-height:1.55}
-</style>
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}.btn .icon,.strategy .icon{width:18px;height:18px;margin-right:6px}.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px}.nav .icon{width:24px;height:24px}.nav button.active{background:#fff0df}.trend-title{display:flex;justify-content:space-between;align-items:center}.trend h3{font-size:16px;margin:20px 0 10px}.trend-row{display:flex;align-items:center;gap:12px;padding:5px 0;color:#6d7582}.trend-row .ball{width:36px;height:36px;font-size:14px;flex:none}.trend-summary{background:#f7f8fa;border-radius:14px;padding:12px 14px;line-height:1.7;color:#555d69;margin-top:18px}.fineprint{font-size:12px;line-height:1.7;color:#9299a5;margin:16px 2px 0}</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="8" width="12" height="12" rx="3"/><path d="M15 5.5A2.5 2.5 0 0 1 17.5 3H19a2 2 0 0 1 2 2v1.5a2.5 2.5 0 0 1-2.5 2.5H15"/><circle cx="7" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="11" cy="16" r="1" fill="currentColor" stroke="none"/><circle cx="11" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="7" cy="16" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M14 6v2M14 11v2M14 16v2"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v5h-5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 8 13 5 12 3z"/><path d="M8.5 21h7"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M5 7h14M5 7l-2.5 6a3.5 3.5 0 0 0 5 0zM19 7l-2.5 6a3.5 3.5 0 0 0 5 0z"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+</defs></svg>
 <main>
 <header><img src="icon-192.png?v=2" alt="Hit the mark 图标"><div><h1>Hit the mark</h1><div class="sub">双色球 · 超级大乐透</div></div></header>
 
 <section id="page-picks" class="page active">
   <div class="card">
-    <div class="row"><div><div class="strategy" id="pickTitle">🎯 本期参考号码</div><div class="muted" id="pickMeta">正在更新开奖数据…</div></div>
+    <div class="row"><div><div class="strategy" id="pickTitle"><svg class="icon"><use href="#i-target"></use></svg>本期参考号码</div><div class="muted" id="pickMeta">正在更新开奖数据…</div></div>
     <select id="gameSelect" aria-label="选择彩种"><option value="ssq">福彩*双色球</option><option value="dlt">体彩*大乐透</option></select></div>
     <div id="pickList"></div>
     <div class="row"><span class="muted">合计</span><span class="total" id="pickTotal">¥6</span></div>
-    <div class="actions"><button class="btn" id="regen">🔄 换一组</button><button class="btn secondary" id="doubleAll">✖️ 一键加倍</button><button class="btn secondary" id="resetMulti">↩️ 重置倍数</button><button class="btn secondary" id="copyPicks">📋 复制</button><button class="btn secondary" id="savePicks">💾 保存</button></div>
-    <details class="details"><summary>📈 走势依据</summary><p id="trendText">根据近 100 期热号、遗漏、和值与奇偶分布加权选号。开奖本身是随机的，历史统计不能保证或实质提高中奖概率，只作参考。</p></details>
-    <details class="details"><summary>ℹ️ 说明</summary><p>每种彩种生成三注：热号优先、冷热均衡、遗漏回补。保存后会在开奖数据更新时自动核对。添加到主屏幕：在 Safari 点分享按钮，再选“添加到主屏幕”。</p></details>
+    <div class="actions"><button class="btn" id="regen"><svg class="icon"><use href="#i-refresh"></use></svg>换一组</button><button class="btn secondary" id="doubleAll">×2 一键加倍</button><button class="btn secondary" id="resetMulti"><svg class="icon"><use href="#i-undo"></use></svg>重置倍数</button><button class="btn secondary" id="copyPicks"><svg class="icon"><use href="#i-copy"></use></svg>复制</button><button class="btn secondary" id="savePicks"><svg class="icon"><use href="#i-save"></use></svg>保存</button></div>
+    <details class="details trend" open><summary><span class="trend-title"><span><svg class="icon"><use href="#i-chart"></use></svg><span id="trendTitle">走势依据</span></span><span class="muted">近 100 期</span></span></summary><div id="trendBody"></div></details>
+    <p class="fineprint">说明：每种彩种生成三注，分别按热号优先、冷热均衡、遗漏回补加权，并兼顾和值与奇偶分布。开奖本身是随机的，历史统计不能保证或实质提高中奖概率，只作参考。保存后会在开奖数据更新时自动核对。添加到主屏幕：在 Safari 点分享按钮，再选“添加到主屏幕”。</p>
   </div>
 </section>
 
 <section id="page-saved" class="page">
-  <div class="card"><div class="row"><div class="strategy">🎟️ 我的号码</div><button class="btn secondary small" id="manageBtn">⚙️ 管理</button></div>
+  <div class="card"><div class="row"><div class="strategy"><svg class="icon"><use href="#i-ticket"></use></svg>我的号码</div><button class="btn secondary small" id="manageBtn"><svg class="icon"><use href="#i-settings"></use></svg>管理</button></div>
   <div id="manageBar" class="actions" hidden><button class="btn secondary small" id="selectAll">全选</button><button class="btn secondary small" id="deleteSelected">删除所选</button><button class="btn secondary small" id="clearLosing">清除未中奖</button><button class="btn secondary small" id="clearAll">清空全部</button></div>
   <div id="savedList"></div></div>
 </section>
 
 <section id="page-draws" class="page">
-  <div class="card"><div class="row"><div><div class="strategy">🏆 开奖</div><div class="muted" id="drawMeta">正在更新…</div></div>
+  <div class="card"><div class="row"><div><div class="strategy"><svg class="icon"><use href="#i-trophy"></use></svg>开奖</div><div class="muted" id="drawMeta">正在更新…</div></div>
   <select id="drawGame"><option value="ssq">福彩*双色球</option><option value="dlt">体彩*大乐透</option></select></div>
-  <div class="row" style="margin-top:14px"><select id="issueSelect" aria-label="选择期号"></select><button class="btn secondary small" id="latestBtn">⏮️ 回到最新</button></div>
+  <div class="row" style="margin-top:14px"><select id="issueSelect" aria-label="选择期号"></select><button class="btn secondary small" id="latestBtn"><svg class="icon"><use href="#i-undo"></use></svg>回到最新</button></div>
   <div id="drawDetail"></div><div class="countdown" id="countdown"></div><div id="prizeList"></div>
-  <div class="actions"><button class="btn secondary" id="refreshBtn">🔄 刷新开奖数据</button></div></div>
+  <div class="actions"><button class="btn secondary" id="refreshBtn"><svg class="icon"><use href="#i-refresh"></use></svg>刷新开奖数据</button></div></div>
 </section>
 <div id="loadError"></div>
 </main>
-<nav class="nav"><button data-page="picks" class="active">🎯 本期号码</button><button data-page="saved">🎟️ 我的号码</button><button data-page="draws">🏆 开奖</button></nav>
+<nav class="nav"><button data-page="picks" class="active"><svg class="icon"><use href="#i-dice"></use></svg><span>本期号码</span></button><button data-page="saved"><svg class="icon"><use href="#i-ticket"></use></svg>我的号码</button><button data-page="draws"><svg class="icon"><use href="#i-trophy"></use></svg>开奖</button></nav>
 <div class="toast" id="toast"></div>
 <script>
 const DATA_URL={ssq:['https://cdn.jsdelivr.net/gh/terry2010/china-lottery-caipiao-data@main/data/ssq.json','https://raw.githubusercontent.com/terry2010/china-lottery-caipiao-data/main/data/ssq.json'],dlt:['https://cdn.jsdelivr.net/gh/terry2010/china-lottery-caipiao-data@main/data/dlt.json','https://raw.githubusercontent.com/terry2010/china-lottery-caipiao-data/main/data/dlt.json']};
@@ -100,12 +114,45 @@ function nextIssue(code){
 }
 function generate(){
   if(!draws[game].length)return;
-  const names=['🔥 热号优先','⚖️ 冷热均衡','↩️ 遗漏回补'];
+  const names=['热号优先','冷热均衡','遗漏回补'];
   picks=names.map((name,i)=>({strategy:name,main:sample(weights(game,'main',i),GAMES[game].mainCount),extra:sample(weights(game,'extra',i),GAMES[game].extraCount)}));
   multipliers=[1,1,1];renderPicks();
-  const latest=draws[game][0],hot=weights(game,'main',0).sort((a,b)=>b.w-a.w).slice(0,6).map(x=>pad(x.n)).join(' ');
+  const latest=draws[game][0];
   $('pickMeta').textContent=GAMES[game].name+' · 下一期 '+nextIssue(game)+' · 最新已开 '+latest.issue+' 期';
-  $('trendText').textContent='近 100 期前区热号：'+hot+'。三注分别按热号优先、冷热均衡、遗漏回补加权，并兼顾和值与奇偶分布。开奖本身是随机的，历史统计不能保证或实质提高中奖概率，只作参考。';
+  renderTrend();
+}
+
+function zoneStats(code,zone){
+  const g=GAMES[code],max=zone==='main'?g.mainMax:g.extraMax,rows=draws[code],freq=Array(max+1).fill(0),miss=Array(max+1).fill(rows.length);
+  rows.forEach((r,i)=>r[zone].forEach(n=>{freq[n]++;if(miss[n]===rows.length)miss[n]=i}));
+  return Array.from({length:max},(_,i)=>({n:i+1,freq:freq[i+1],miss:miss[i+1]}));
+}
+function trendRows(items,cls,mode){
+  return items.map(x=>'<div class="trend-row"><span class="ball '+cls+'">'+pad(x.n)+'</span><span>'+(mode==='hot'?'近100期出现 '+x.freq+' 次 · 遗漏 '+x.miss+' 期':'已 '+x.miss+' 期未出 · 近100期出现 '+x.freq+' 次')+'</span></div>').join('');
+}
+function modeCount(values){
+  const counts={};values.forEach(v=>counts[v]=(counts[v]||0)+1);
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+}
+function renderTrend(){
+  const g=GAMES[game],rows=draws[game];if(!rows.length)return;
+  $('trendTitle').textContent='走势依据 · '+g.name;
+  const mainLabel=game==='ssq'?'红球':'前区',extraLabel=game==='ssq'?'蓝球':'后区';
+  const main=zoneStats(game,'main'),extra=zoneStats(game,'extra');
+  const hotMain=[...main].sort((a,b)=>b.freq-a.freq||a.miss-b.miss).slice(0,8);
+  const coldMain=[...main].sort((a,b)=>b.miss-a.miss||a.freq-b.freq).slice(0,8);
+  const hotExtra=[...extra].sort((a,b)=>b.freq-a.freq||a.miss-b.miss).slice(0,6);
+  const coldExtra=[...extra].sort((a,b)=>b.miss-a.miss||a.freq-b.freq).slice(0,6);
+  const sums=rows.map(r=>r.main.reduce((a,b)=>a+b,0));
+  const avg=(sums.reduce((a,b)=>a+b,0)/sums.length).toFixed(1);
+  const oddMode=modeCount(rows.map(r=>r.main.filter(n=>n%2).length));
+  const bigMode=modeCount(rows.map(r=>r.main.filter(n=>n>g.mainMax/2).length));
+  $('trendBody').innerHTML=
+    '<h3>'+mainLabel+'热号（出现最多）</h3>'+trendRows(hotMain,'','hot')+
+    '<h3>'+mainLabel+'遗漏最久（冷号）</h3>'+trendRows(coldMain,'','cold')+
+    '<h3>'+extraLabel+'热号（出现最多）</h3>'+trendRows(hotExtra,g.extraClass,'hot')+
+    '<h3>'+extraLabel+'遗漏最久（冷号）</h3>'+trendRows(coldExtra,g.extraClass,'cold')+
+    '<div class="trend-summary">'+mainLabel+'和值：近100期平均 '+avg+'，范围 '+Math.min(...sums)+'–'+Math.max(...sums)+'<br>奇偶分布：最常见为 '+oddMode[0]+' 奇 '+(g.mainCount-oddMode[0])+' 偶（'+oddMode[1]+' 期）<br>大小分布：最常见为 '+bigMode[0]+' 大 '+(g.mainCount-bigMode[0])+' 小（'+bigMode[1]+' 期）</div>';
 }
 function balls(p,code=game){return '<div class="balls">'+p.main.map(n=>'<span class="ball">'+pad(n)+'</span>').join('')+p.extra.map(n=>'<span class="ball '+GAMES[code].extraClass+'">'+pad(n)+'</span>').join('')+'</div>'}
 function renderPicks(){
@@ -129,8 +176,8 @@ function prizeFor(item){
   return {text:['','一','二','三','四','五','六'][level]+'等奖 · ¥'+amount.toLocaleString(),win:true,amount};
 }
 function renderSaved(){
-  const list=saved();$('manageBar').hidden=!managing;$('manageBtn').textContent=managing?'完成':'管理';
-  $('savedList').innerHTML=list.length?list.map((x,i)=>{const r=prizeFor(x);return '<div class="saved"><div class="row"><span>'+(managing?'<input class="check" type="checkbox" data-saved="'+i+'"> ':'')+'<b>'+GAMES[x.game].name+' '+x.issue+' 期</b></span><span class="'+(r.win?'orange':'muted')+'">'+r.text+'</span></div>'+balls(x,x.game)+'<div class="muted">'+x.strategy+' · '+x.multiplier+' 倍</div></div>'}).join(''):'<div class="empty">还没有保存的号码</div>';
+  const list=saved();$('manageBar').hidden=!managing;$('manageBtn').innerHTML=managing?'完成':'<svg class="icon"><use href="#i-settings"></use></svg>管理';
+  $('savedList').innerHTML=list.length?list.map((x,i)=>{const r=prizeFor(x);return '<div class="saved"><div class="row"><span>'+(managing?'<input class="check" type="checkbox" data-saved="'+i+'"> ':'')+'<b>'+GAMES[x.game].name+' '+x.issue+' 期</b></span><span class="'+(r.win?'orange':'muted')+'">'+r.text+'</span></div>'+balls(x,x.game)+'<div class="muted">'+x.strategy.replace(/^[^\u4e00-\u9fa5]+/,'')+' · '+x.multiplier+' 倍</div></div>'}).join(''):'<div class="empty">还没有保存的号码</div>';
 }
 function money(n){return n>=100000000?'¥'+(n/100000000).toFixed(2)+' 亿':'¥'+Number(n||0).toLocaleString()}
 function renderDrawOptions(){
