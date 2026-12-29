@@ -11,44 +11,44 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f6f7f9">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <style>
 *{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f6f7f9;color:#20242b;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:18px 16px 112px}main{max-width:680px;margin:auto}header{display:flex;align-items:center;gap:12px;margin:4px 2px 18px}header img{width:52px;height:52px;border-radius:14px}h1{font-size:25px;margin:0}.sub{color:#7a818d;font-size:13px;margin-top:3px}.card{background:#fff;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 28px rgba(31,38,52,.07)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:#7a818d;font-size:13px}.orange{color:#f06423;font-weight:700}select,button{font:inherit}select{border:0;background:#f0f2f5;border-radius:12px;padding:10px 12px;font-weight:700}.balls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.ball{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;background:radial-gradient(circle at 30% 25%,#ff8a76,#e5392d 65%)}.ball.blue{background:radial-gradient(circle at 30% 25%,#6db7ff,#1769d6 65%)}.ball.gold{background:radial-gradient(circle at 30% 25%,#ffe083,#f2a900 68%);color:#5b3b00}.pick{background:#f7f8fa;border-radius:18px;padding:15px;margin:12px 0}.pick .balls{margin:10px 0}.strategy{font-weight:800}.btn{border:0;border-radius:999px;padding:11px 17px;background:#f06423;color:#fff;font-weight:800;cursor:pointer}.btn.secondary{background:#eef0f3;color:#20242b}.btn.small{padding:8px 13px;font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.stepper{display:flex;align-items:center;gap:10px}.stepper button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}.total{font-size:18px;font-weight:900}.details{background:#f7f8fa;border-radius:16px;padding:13px 15px;margin-top:14px}.details summary{font-weight:800;cursor:pointer}.details p{line-height:1.65;color:#555d69}.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(620px,calc(100% - 28px));display:flex;gap:4px;padding:7px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);box-shadow:0 12px 36px rgba(31,38,52,.18);border:1px solid rgba(255,255,255,.8);z-index:5}.nav button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px 4px;color:#555d69;font-weight:800}.nav button.active{background:rgba(240,100,35,.13);color:#f06423}.page{display:none}.page.active{display:block}.prize{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eef0f3}.prize:last-child{border:0}.countdown{background:#fff4ed;color:#c64d12;border-radius:16px;padding:13px 15px;line-height:1.55;margin:14px 0}.saved{border-bottom:1px solid #eef0f3;padding:14px 0}.saved:last-child{border:0}.check{width:20px;height:20px;accent-color:#f06423}.empty{text-align:center;color:#7a818d;padding:34px 10px}.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#20242b;color:#fff;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translateX(-50%)}.error{background:#fff1f0;color:#a52a20;border-radius:16px;padding:13px 15px;line-height:1.55}
 </style>
 </head>
 <body>
 <main>
-<header><img src="icon-192.png" alt=""><div><h1>Hit the mark</h1><div class="sub">双色球 · 超级大乐透</div></div></header>
+<header><img src="icon-192.png?v=2" alt="Hit the mark 图标"><div><h1>Hit the mark</h1><div class="sub">双色球 · 超级大乐透</div></div></header>
 
 <section id="page-picks" class="page active">
   <div class="card">
-    <div class="row"><div><div class="strategy" id="pickTitle">本期参考号码</div><div class="muted" id="pickMeta">正在更新开奖数据…</div></div>
-    <select id="gameSelect" aria-label="选择彩种"><option value="ssq">双色球</option><option value="dlt">大乐透</option></select></div>
+    <div class="row"><div><div class="strategy" id="pickTitle">🎯 本期参考号码</div><div class="muted" id="pickMeta">正在更新开奖数据…</div></div>
+    <select id="gameSelect" aria-label="选择彩种"><option value="ssq">福彩*双色球</option><option value="dlt">体彩*大乐透</option></select></div>
     <div id="pickList"></div>
     <div class="row"><span class="muted">合计</span><span class="total" id="pickTotal">¥6</span></div>
-    <div class="actions"><button class="btn" id="regen">换一组</button><button class="btn secondary" id="doubleAll">一键加倍</button><button class="btn secondary" id="resetMulti">重置倍数</button><button class="btn secondary" id="copyPicks">复制</button><button class="btn secondary" id="savePicks">保存</button></div>
-    <details class="details"><summary>走势依据</summary><p id="trendText">根据近 100 期热号、遗漏、和值与奇偶分布加权选号。开奖本身是随机的，历史统计不能保证或实质提高中奖概率，只作参考。</p></details>
-    <details class="details"><summary>说明</summary><p>每种彩种生成三注：热号优先、冷热均衡、遗漏回补。保存后会在开奖数据更新时自动核对。添加到主屏幕：在 Safari 点分享按钮，再选“添加到主屏幕”。</p></details>
+    <div class="actions"><button class="btn" id="regen">🔄 换一组</button><button class="btn secondary" id="doubleAll">✖️ 一键加倍</button><button class="btn secondary" id="resetMulti">↩️ 重置倍数</button><button class="btn secondary" id="copyPicks">📋 复制</button><button class="btn secondary" id="savePicks">💾 保存</button></div>
+    <details class="details"><summary>📈 走势依据</summary><p id="trendText">根据近 100 期热号、遗漏、和值与奇偶分布加权选号。开奖本身是随机的，历史统计不能保证或实质提高中奖概率，只作参考。</p></details>
+    <details class="details"><summary>ℹ️ 说明</summary><p>每种彩种生成三注：热号优先、冷热均衡、遗漏回补。保存后会在开奖数据更新时自动核对。添加到主屏幕：在 Safari 点分享按钮，再选“添加到主屏幕”。</p></details>
   </div>
 </section>
 
 <section id="page-saved" class="page">
-  <div class="card"><div class="row"><div class="strategy">我的号码</div><button class="btn secondary small" id="manageBtn">管理</button></div>
+  <div class="card"><div class="row"><div class="strategy">🎟️ 我的号码</div><button class="btn secondary small" id="manageBtn">⚙️ 管理</button></div>
   <div id="manageBar" class="actions" hidden><button class="btn secondary small" id="selectAll">全选</button><button class="btn secondary small" id="deleteSelected">删除所选</button><button class="btn secondary small" id="clearLosing">清除未中奖</button><button class="btn secondary small" id="clearAll">清空全部</button></div>
   <div id="savedList"></div></div>
 </section>
 
 <section id="page-draws" class="page">
-  <div class="card"><div class="row"><div><div class="strategy">开奖</div><div class="muted" id="drawMeta">正在更新…</div></div>
-  <select id="drawGame"><option value="ssq">双色球</option><option value="dlt">大乐透</option></select></div>
-  <div class="row" style="margin-top:14px"><select id="issueSelect" aria-label="选择期号"></select><button class="btn secondary small" id="latestBtn">回到最新</button></div>
+  <div class="card"><div class="row"><div><div class="strategy">🏆 开奖</div><div class="muted" id="drawMeta">正在更新…</div></div>
+  <select id="drawGame"><option value="ssq">福彩*双色球</option><option value="dlt">体彩*大乐透</option></select></div>
+  <div class="row" style="margin-top:14px"><select id="issueSelect" aria-label="选择期号"></select><button class="btn secondary small" id="latestBtn">⏮️ 回到最新</button></div>
   <div id="drawDetail"></div><div class="countdown" id="countdown"></div><div id="prizeList"></div>
-  <div class="actions"><button class="btn secondary" id="refreshBtn">刷新开奖数据</button></div></div>
+  <div class="actions"><button class="btn secondary" id="refreshBtn">🔄 刷新开奖数据</button></div></div>
 </section>
 <div id="loadError"></div>
 </main>
-<nav class="nav"><button data-page="picks" class="active">本期号码</button><button data-page="saved">我的号码</button><button data-page="draws">开奖</button></nav>
+<nav class="nav"><button data-page="picks" class="active">🎯 本期号码</button><button data-page="saved">🎟️ 我的号码</button><button data-page="draws">🏆 开奖</button></nav>
 <div class="toast" id="toast"></div>
 <script>
 const DATA_URL={ssq:['https://cdn.jsdelivr.net/gh/terry2010/china-lottery-caipiao-data@main/data/ssq.json','https://raw.githubusercontent.com/terry2010/china-lottery-caipiao-data/main/data/ssq.json'],dlt:['https://cdn.jsdelivr.net/gh/terry2010/china-lottery-caipiao-data@main/data/dlt.json','https://raw.githubusercontent.com/terry2010/china-lottery-caipiao-data/main/data/dlt.json']};
@@ -100,7 +100,7 @@ function nextIssue(code){
 }
 function generate(){
   if(!draws[game].length)return;
-  const names=['热号优先','冷热均衡','遗漏回补'];
+  const names=['🔥 热号优先','⚖️ 冷热均衡','↩️ 遗漏回补'];
   picks=names.map((name,i)=>({strategy:name,main:sample(weights(game,'main',i),GAMES[game].mainCount),extra:sample(weights(game,'extra',i),GAMES[game].extraCount)}));
   multipliers=[1,1,1];renderPicks();
   const latest=draws[game][0],hot=weights(game,'main',0).sort((a,b)=>b.w-a.w).slice(0,6).map(x=>pad(x.n)).join(' ');
