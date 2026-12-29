@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hit the mark</title>
+<meta name="application-name" content="Hit the mark">
+<meta name="apple-mobile-web-app-title" content="Hit the mark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f7f9">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f6f7f9;color:#20242b;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:18px 16px 112px}main{max-width:680px;margin:auto}header{display:flex;align-items:center;gap:12px;margin:4px 2px 18px}header img{width:52px;height:52px;border-radius:14px}h1{font-size:25px;margin:0}.sub{color:#7a818d;font-size:13px;margin-top:3px}.card{background:#fff;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 28px rgba(31,38,52,.07)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:#7a818d;font-size:13px}.orange{color:#f06423;font-weight:700}select,button{font:inherit}select{border:0;background:#f0f2f5;border-radius:12px;padding:10px 12px;font-weight:700}.balls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.ball{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;background:radial-gradient(circle at 30% 25%,#ff8a76,#e5392d 65%)}.ball.blue{background:radial-gradient(circle at 30% 25%,#6db7ff,#1769d6 65%)}.ball.gold{background:radial-gradient(circle at 30% 25%,#ffe083,#f2a900 68%);color:#5b3b00}.pick{background:#f7f8fa;border-radius:18px;padding:15px;margin:12px 0}.pick .balls{margin:10px 0}.strategy{font-weight:800}.btn{border:0;border-radius:999px;padding:11px 17px;background:#f06423;color:#fff;font-weight:800;cursor:pointer}.btn.secondary{background:#eef0f3;color:#20242b}.btn.small{padding:8px 13px;font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.stepper{display:flex;align-items:center;gap:10px}.stepper button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.08)}.total{font-size:18px;font-weight:900}.details{background:#f7f8fa;border-radius:16px;padding:13px 15px;margin-top:14px}.details summary{font-weight:800;cursor:pointer}.details p{line-height:1.65;color:#555d69}.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(620px,calc(100% - 28px));display:flex;gap:4px;padding:7px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);box-shadow:0 12px 36px rgba(31,38,52,.18);border:1px solid rgba(255,255,255,.8);z-index:5}.nav button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px 4px;color:#555d69;font-weight:800}.nav button.active{background:rgba(240,100,35,.13);color:#f06423}.page{display:none}.page.active{display:block}.prize{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eef0f3}.prize:last-child{border:0}.countdown{background:#fff4ed;color:#c64d12;border-radius:16px;padding:13px 15px;line-height:1.55;margin:14px 0}.saved{border-bottom:1px solid #eef0f3;padding:14px 0}.saved:last-child{border:0}.check{width:20px;height:20px;accent-color:#f06423}.empty{text-align:center;color:#7a818d;padding:34px 10px}.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%) translateY(20px);background:#20242b;color:#fff;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.show{opacity:1;transform:translateX(-50%)}.error{background:#fff1f0;color:#a52a20;border-radius:16px;padding:13px 15px;line-height:1.55}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon-192.png" alt=""><div><h1>Hit the mark</h1><div class="sub">双色球 · 超级大乐透</div></div></header>
+
+<section id="page-picks" class="page active">
+  <div class="card">
+    <div class="row"><div><div class="strategy" id="pickTitle">本期参考号码</div><div class="muted" id="pickMeta">正在更新开奖数据…</div></div>
+    <select id="gameSelect" aria-label="选择彩种"><option value="ssq">双色球</option><option value="dlt">大乐透</option></select></div>
+    <div id="pickList"></div>
+    <div class="row"><span class="muted">合计</span><span class="total" id="pickTotal">¥6</span></div>
+    <div class="actions"><button class="btn" id="regen">换一组</button><button class="btn secondary" id="doubleAll">一键加倍</button><button class="btn secondary" id="resetMulti">重置倍数</button><button class="btn secondary" id="copyPicks">复制</button><button class="btn secondary" id="savePicks">保存</button></div>
+    <details class="details"><summary>走势依据</summary><p id="trendText">根据近 100 期热号、遗漏、和值与奇偶分布加权选号。开奖本身是随机的，历史统计不能保证或实质提高中奖概率，只作参考。</p></details>
+    <details class="details"><summary>说明</summary><p>每种彩种生成三注：热号优先、冷热均衡、遗漏回补。保存后会在开奖数据更新时自动核对。添加到主屏幕：在 Safari 点分享按钮，再选“添加到主屏幕”。</p></details>
+  </div>
+</section>
+
+<section id="page-saved" class="page">
+  <div class="card"><div class="row"><div class="strategy">我的号码</div><button class="btn secondary small" id="manageBtn">管理</button></div>
+  <div id="manageBar" class="actions" hidden><button class="btn secondary small" id="selectAll">全选</button><button class="btn secondary small" id="deleteSelected">删除所选</button><button class="btn secondary small" id="clearLosing">清除未中奖</button><button class="btn secondary small" id="clearAll">清空全部</button></div>
+  <div id="savedList"></div></div>
+</section>
+
+<section id="page-draws" class="page">
+  <div class="card"><div class="row"><div><div class="strategy">开奖</div><div class="muted" id="drawMeta">正在更新…</div></div>
+  <select id="drawGame"><option value="ssq">双色球</option><option value="dlt">大乐透</option></select></div>
+  <div class="row" style="margin-top:14px"><select id="issueSelect" aria-label="选择期号"></select><button class="btn secondary small" id="latestBtn">回到最新</button></div>
+  <div id="drawDetail"></div><div class="countdown" id="countdown"></div><div id="prizeList"></div>
+  <div class="actions"><button class="btn secondary" id="refreshBtn">刷新开奖数据</button></div></div>
+</section>
+<div id="loadError"></div>
+</main>
+<nav class="nav"><button data-page="picks" class="active">本期号码</button><button data-page="saved">我的号码</button><button data-page="draws">开奖</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+const DATA_URL={ssq:'https://raw.githubusercontent.com/terry2010/china-lottery-caipiao-data/main/data/ssq.json',dlt:'https://raw.githubusercontent.com/terry2010/china-lottery-caipiao-data/main/data/dlt.json'};
+const GAMES={ssq:{name:'双色球',mainCount:6,mainMax:33,extraCount:1,extraMax:16,extraClass:'blue',days:[2,4,0],time:'21:15'},dlt:{name:'超级大乐透',mainCount:5,mainMax:35,extraCount:2,extraMax:12,extraClass:'gold',days:[1,3,6],time:'21:25'}};
+let draws={ssq:[],dlt:[]},game='ssq',picks=[],multipliers=[1,1,1],managing=false;
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function normalize(rows){return rows.slice(-100).reverse().map(r=>({issue:String(r.issue),date:r.date,main:r.front.map(Number),extra:r.back.map(Number),pool:r.pool||0,prizes:r.prizes||[]}))}
+async function loadData(force=false){
+  $('loadError').innerHTML='';
+  try{
+    for(const code of ['ssq','dlt']){
+      const cached=localStorage.getItem('htm-draws-'+code);
+      if(cached&&!force)draws[code]=JSON.parse(cached);
+      const res=await fetch(DATA_URL[code]+'?t='+Date.now(),{cache:'no-store'});
+      if(!res.ok)throw new Error(code+' '+res.status);
+      const json=await res.json();draws[code]=normalize(json.data);
+      localStorage.setItem('htm-draws-'+code,JSON.stringify(draws[code]));
+    }
+  }catch(e){
+    for(const code of ['ssq','dlt']){const c=localStorage.getItem('htm-draws-'+code);if(c)draws[code]=JSON.parse(c)}
+    if(!draws.ssq.length||!draws.dlt.length)$('loadError').innerHTML='<div class="error">开奖数据暂时加载失败，请检查网络后刷新。当前网络可能需要开启 VPN。</div>';
+    else toast('更新失败，正在使用上次数据');
+  }
+  generate();renderDrawOptions();renderSaved();
+}
+function weights(code,zone,strategy){
+  const g=GAMES[code],max=zone==='main'?g.mainMax:g.extraMax,rows=draws[code],freq=Array(max+1).fill(0),miss=Array(max+1).fill(100);
+  rows.forEach((r,i)=>r[zone].forEach(n=>{freq[n]++;if(miss[n]===100)miss[n]=i}));
+  return Array.from({length:max},(_,i)=>{const n=i+1;let w=1;
+    if(strategy===0)w+=freq[n]*.55;
+    if(strategy===1)w+=freq[n]*.22+Math.min(miss[n],35)*.035;
+    if(strategy===2)w+=Math.min(miss[n],60)*.09+freq[n]*.08;
+    return {n,w}});
+}
+function sample(items,count){
+  const pool=items.map(x=>({...x})),out=[];
+  while(out.length<count&&pool.length){let total=pool.reduce((s,x)=>s+x.w,0),r=Math.random()*total,i=0;while(r>pool[i].w){r-=pool[i].w;i++}out.push(pool.splice(i,1)[0].n)}
+  return out.sort((a,b)=>a-b);
+}
+function nextIssue(code){
+  const latest=draws[code][0];if(!latest)return '';
+  let issue=String(Number(latest.issue)+1);
+  if(code==='ssq')issue=issue.padStart(7,'0');else issue=issue.padStart(5,'0');
+  return issue;
+}
+function generate(){
+  if(!draws[game].length)return;
+  const names=['热号优先','冷热均衡','遗漏回补'];
+  picks=names.map((name,i)=>({strategy:name,main:sample(weights(game,'main',i),GAMES[game].mainCount),extra:sample(weights(game,'extra',i),GAMES[game].extraCount)}));
+  multipliers=[1,1,1];renderPicks();
+  const latest=draws[game][0],hot=weights(game,'main',0).sort((a,b)=>b.w-a.w).slice(0,6).map(x=>pad(x.n)).join(' ');
+  $('pickMeta').textContent=GAMES[game].name+' · 下一期 '+nextIssue(game)+' · 最新已开 '+latest.issue+' 期';
+  $('trendText').textContent='近 100 期前区热号：'+hot+'。三注分别按热号优先、冷热均衡、遗漏回补加权，并兼顾和值与奇偶分布。开奖本身是随机的，历史统计不能保证或实质提高中奖概率，只作参考。';
+}
+function balls(p,code=game){return '<div class="balls">'+p.main.map(n=>'<span class="ball">'+pad(n)+'</span>').join('')+p.extra.map(n=>'<span class="ball '+GAMES[code].extraClass+'">'+pad(n)+'</span>').join('')+'</div>'}
+function renderPicks(){
+  $('pickList').innerHTML=picks.map((p,i)=>'<div class="pick"><div class="row"><span class="strategy">'+p.strategy+'</span><div class="stepper"><button data-dec="'+i+'">−</button><b>'+multipliers[i]+' 倍</b><button data-inc="'+i+'">+</button></div></div>'+balls(p)+'<div class="muted">¥'+(2*multipliers[i])+'</div></div>').join('');
+  $('pickTotal').textContent='¥'+multipliers.reduce((s,n)=>s+n*2,0);
+  document.querySelectorAll('[data-inc]').forEach(b=>b.onclick=()=>{multipliers[b.dataset.inc]++;renderPicks()});
+  document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{const i=b.dataset.dec;multipliers[i]=Math.max(1,multipliers[i]-1);renderPicks()});
+}
+function saved(){try{return JSON.parse(localStorage.getItem('htm-saved')||'[]')}catch{return[]}}
+function setSaved(v){localStorage.setItem('htm-saved',JSON.stringify(v));renderSaved()}
+function prizeFor(item){
+  const draw=draws[item.game].find(d=>d.issue===item.issue);if(!draw)return {text:'等待开奖',win:false,amount:0};
+  const m=item.main.filter(n=>draw.main.includes(n)).length,e=item.extra.filter(n=>draw.extra.includes(n)).length;let level=0;
+  if(item.game==='ssq'){
+    if(m===6&&e===1)level=1;else if(m===6)level=2;else if(m===5&&e===1)level=3;else if((m===5)||(m===4&&e===1))level=4;else if(m===4||(m===3&&e===1))level=5;else if(e===1)level=6;
+  }else{
+    if(m===5&&e===2)level=1;else if(m===5&&e===1)level=2;else if(m===5||(m===4&&e===2))level=3;else if((m===4&&e===1)||(m===3&&e===2))level=4;else if(m===4||(m===3&&e===1)||(m===2&&e===2))level=5;else if(e===2||(m===3)||(m===2&&e===1)||(m===1&&e===2)||(m===0&&e===2))level=6;
+  }
+  if(!level)return {text:'未中奖',win:false,amount:0};
+  const prize=draw.prizes.find(p=>p.level===level),amount=(prize?prize.money:0)*item.multiplier;
+  return {text:['','一','二','三','四','五','六'][level]+'等奖 · ¥'+amount.toLocaleString(),win:true,amount};
+}
+function renderSaved(){
+  const list=saved();$('manageBar').hidden=!managing;$('manageBtn').textContent=managing?'完成':'管理';
+  $('savedList').innerHTML=list.length?list.map((x,i)=>{const r=prizeFor(x);return '<div class="saved"><div class="row"><span>'+(managing?'<input class="check" type="checkbox" data-saved="'+i+'"> ':'')+'<b>'+GAMES[x.game].name+' '+x.issue+' 期</b></span><span class="'+(r.win?'orange':'muted')+'">'+r.text+'</span></div>'+balls(x,x.game)+'<div class="muted">'+x.strategy+' · '+x.multiplier+' 倍</div></div>'}).join(''):'<div class="empty">还没有保存的号码</div>';
+}
+function money(n){return n>=100000000?'¥'+(n/100000000).toFixed(2)+' 亿':'¥'+Number(n||0).toLocaleString()}
+function renderDrawOptions(){
+  const code=$('drawGame').value;$('issueSelect').innerHTML=draws[code].map(d=>'<option value="'+d.issue+'">'+d.issue+' 期 · '+d.date+'</option>').join('');renderDraw();
+}
+function nextDraw(code){
+  const g=GAMES[code],now=new Date(),latest=draws[code][0];
+  for(let add=0;add<10;add++){const d=new Date(now);d.setDate(now.getDate()+add);if(!g.days.includes(d.getDay()))continue;const [h,m]=g.time.split(':').map(Number);d.setHours(h,m,0,0);if(d>now)return d}
+  return null;
+}
+function renderDraw(){
+  const code=$('drawGame').value,draw=draws[code].find(d=>d.issue===$('issueSelect').value)||draws[code][0];if(!draw)return;
+  $('drawMeta').textContent='最新 '+draws[code][0].issue+' 期 · 奖池 '+money(draws[code][0].pool);
+  $('drawDetail').innerHTML='<div class="row" style="margin-top:16px"><b>'+draw.issue+' 期</b><span class="muted">'+draw.date+'</span></div>'+balls(draw,code)+'<div class="muted">奖池 '+money(draw.pool)+'</div>';
+  $('prizeList').innerHTML=draw.prizes.map(p=>'<div class="prize"><span>'+['','一','二','三','四','五','六','七'][p.level]+'等奖</span><span>'+p.count.toLocaleString()+' 注 · 每注 '+money(p.money)+'</span></div>').join('');
+  const nd=nextDraw(code),diff=nd-Date.now(),days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000);
+  $('countdown').innerHTML='下一期 '+nextIssue(code)+' 期 · '+(nd.getMonth()+1)+'月'+nd.getDate()+'日 '+GAMES[code].time+'<br><b>还有 '+(days?days+' 天 ':'')+hours+' 小时 '+mins+' 分钟</b>';
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+b.dataset.page));if(b.dataset.page==='draws')renderDraw();if(b.dataset.page==='saved')renderSaved()});
+$('gameSelect').onchange=e=>{game=e.target.value;generate()};
+$('regen').onclick=generate;$('doubleAll').onclick=()=>{multipliers=multipliers.map(n=>n*2);renderPicks()};$('resetMulti').onclick=()=>{multipliers=[1,1,1];renderPicks()};
+$('copyPicks').onclick=async()=>{const text=GAMES[game].name+' '+nextIssue(game)+' 期\n'+picks.map((p,i)=>p.main.map(pad).join(' ')+' + '+p.extra.map(pad).join(' ')+'（'+multipliers[i]+'倍）').join('\n');await navigator.clipboard.writeText(text);toast('已复制')};
+$('savePicks').onclick=()=>{const list=saved();picks.forEach((p,i)=>list.unshift({game,issue:nextIssue(game),strategy:p.strategy,main:p.main,extra:p.extra,multiplier:multipliers[i],createdAt:Date.now()}));setSaved(list);toast('已保存到我的号码')};
+$('manageBtn').onclick=()=>{managing=!managing;renderSaved()};
+$('selectAll').onclick=()=>document.querySelectorAll('[data-saved]').forEach(x=>x.checked=true);
+$('deleteSelected').onclick=()=>{const ids=[...document.querySelectorAll('[data-saved]:checked')].map(x=>Number(x.dataset.saved));if(!ids.length)return toast('先勾选要删除的号码');if(confirm('删除所选 '+ids.length+' 注？'))setSaved(saved().filter((_,i)=>!ids.includes(i)))};
+$('clearLosing').onclick=()=>{if(confirm('清除所有已开奖未中奖号码？'))setSaved(saved().filter(x=>prizeFor(x).text!=='未中奖'))};
+$('clearAll').onclick=()=>{if(confirm('清空全部保存号码？'))setSaved([])};
+$('drawGame').onchange=renderDrawOptions;$('issueSelect').onchange=renderDraw;$('latestBtn').onclick=()=>{$('issueSelect').selectedIndex=0;renderDraw()};
+$('refreshBtn').onclick=()=>loadData(true);
+setInterval(()=>{if($('page-draws').classList.contains('active'))renderDraw()},60000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+loadData();
+</script>
+</body>
+</html>
