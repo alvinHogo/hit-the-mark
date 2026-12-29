@@ -51,7 +51,7 @@
 <nav class="nav"><button data-page="picks" class="active">本期号码</button><button data-page="saved">我的号码</button><button data-page="draws">开奖</button></nav>
 <div class="toast" id="toast"></div>
 <script>
-const DATA_URL={ssq:'https://raw.githubusercontent.com/terry2010/china-lottery-caipiao-data/main/data/ssq.json',dlt:'https://raw.githubusercontent.com/terry2010/china-lottery-caipiao-data/main/data/dlt.json'};
+const DATA_URL={ssq:['https://cdn.jsdelivr.net/gh/terry2010/china-lottery-caipiao-data@main/data/ssq.json','https://raw.githubusercontent.com/terry2010/china-lottery-caipiao-data/main/data/ssq.json'],dlt:['https://cdn.jsdelivr.net/gh/terry2010/china-lottery-caipiao-data@main/data/dlt.json','https://raw.githubusercontent.com/terry2010/china-lottery-caipiao-data/main/data/dlt.json']};
 const GAMES={ssq:{name:'双色球',mainCount:6,mainMax:33,extraCount:1,extraMax:16,extraClass:'blue',days:[2,4,0],time:'21:15'},dlt:{name:'超级大乐透',mainCount:5,mainMax:35,extraCount:2,extraMax:12,extraClass:'gold',days:[1,3,6],time:'21:25'}};
 let draws={ssq:[],dlt:[]},game='ssq',picks=[],multipliers=[1,1,1],managing=false;
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
@@ -63,9 +63,12 @@ async function loadData(force=false){
     for(const code of ['ssq','dlt']){
       const cached=localStorage.getItem('htm-draws-'+code);
       if(cached&&!force)draws[code]=JSON.parse(cached);
-      const res=await fetch(DATA_URL[code]+'?t='+Date.now(),{cache:'no-store'});
-      if(!res.ok)throw new Error(code+' '+res.status);
-      const json=await res.json();draws[code]=normalize(json.data);
+      let json=null,lastError=null;
+      for(const url of DATA_URL[code]){
+        try{const res=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw new Error(code+' '+res.status);json=await res.json();break}catch(e){lastError=e}
+      }
+      if(!json)throw lastError||new Error(code+' load failed');
+      draws[code]=normalize(json.data);
       localStorage.setItem('htm-draws-'+code,JSON.stringify(draws[code]));
     }
   }catch(e){
